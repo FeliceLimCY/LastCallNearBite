@@ -1,0 +1,371 @@
+.reservations-wrapper {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px 60px;
+}
+
+.reservations-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.reservations-header h2 {
+    margin: 0 0 6px 0;
+    font-size: 1.55rem;
+    color: #212529;
+}
+
+.subtitle {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.92rem;
+}
+
+.btn-browse {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    white-space: nowrap;
+}
+
+.btn-browse:hover {
+    text-decoration: underline;
+}
+
+.alert-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+    border-radius: 8px;
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+    border-radius: 8px;
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+}
+
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.tab-link {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+    background-color: #ffffff;
+    color: #495057;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.tab-link:hover {
+    background-color: #f1f3f5;
+}
+
+.tab-link.active {
+    background-color: #212529;
+    color: #ffffff;
+    border-color: #212529;
+}
+
+.empty-reservations {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #6c757d;
+}
+
+.btn-primary {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #198754;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.reservations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.reservation-card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.highlight-card {
+    border: 2px solid #198754;
+    box-shadow: 0 4px 14px rgba(25, 135, 84, 0.14);
+}
+
+.res-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.store-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.store-title-row h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #212529;
+}
+
+.status-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.status-reserved {
+    background-color: #cff4fc;
+    color: #055160;
+}
+
+.status-collected {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-cancelled {
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+.status-expired {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.store-address {
+    margin: 0 0 6px 0;
+    font-size: 0.88rem;
+    color: #6c757d;
+}
+
+.res-meta {
+    margin: 0;
+    font-size: 0.84rem;
+    color: #495057;
+}
+
+.pickup-code-box {
+    background-color: #f8f9fa;
+    border: 2px dashed #198754;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.code-label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #6c757d;
+    letter-spacing: 0.8px;
+    margin-bottom: 2px;
+}
+
+.code-value {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #198754;
+}
+
+.countdown-banner {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background-color: #ebfbee;
+    border-top: 1px dashed #b2f2bb;
+    border-bottom: 1px dashed #b2f2bb;
+    border-radius: 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.countdown-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #2b8a3e;
+}
+
+.countdown-clock {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #198754;
+    line-height: 1.2;
+}
+
+.countdown-sub {
+    font-size: 0.78rem;
+    color: #37b24d;
+}
+
+.res-items-list {
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.res-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.res-item-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.res-item-thumb {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+}
+
+.res-item-name {
+    display: block;
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: #212529;
+}
+
+.res-item-qty {
+    display: block;
+    font-size: 0.82rem;
+    color: #6c757d;
+}
+
+.res-item-subtotal {
+    font-weight: 700;
+    color: #212529;
+    font-size: 0.95rem;
+}
+
+.res-payment-strip {
+    background-color: #fff9db;
+    border: 1px solid #ffe066;
+    border-radius: 6px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    font-size: 0.84rem;
+    color: #495057;
+}
+
+.res-payment-strip strong {
+    color: #212529;
+}
+
+.res-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e9ecef;
+}
+
+.res-total {
+    font-size: 0.95rem;
+    color: #495057;
+}
+
+.res-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-outline {
+    padding: 7px 13px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    color: #212529;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: #ffffff;
+}
+
+.btn-outline:hover {
+    background-color: #f8f9fa;
+}
+
+.btn-cancel {
+    padding: 7px 13px;
+    border-radius: 6px;
+    border: 1px solid #f5c2c7;
+    background-color: #fff5f5;
+    color: #b02a37;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-cancel:hover {
+    background-color: #ffe3e3;
+}
+
+@media (max-width: 640px) {
+    .res-card-top {
+        flex-direction: column;
+    }
+
+    .pickup-code-box {
+        width: 100%;
+    }
+}

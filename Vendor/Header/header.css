@@ -1,0 +1,186 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.main-header {
+    background-color: #212529;
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    max-width: 1450px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 30px;
+    color: #fff;
+}
+
+.header-brand-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.vendor-badge {
+    font-size: 0.78rem;
+    background-color: #198754;
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+.header-nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-link {
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: #fff;
+}
+
+/* Profile Avatar & Hover Dropdown (matching Consumer Header) */
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background-color: #2b3035;
+    border: 1px solid #495057;
+    border-radius: 999px;
+    padding: 4px 12px 4px 5px;
+    color: #f8f9fa;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.profile-trigger:hover,
+.profile-dropdown:focus-within .profile-trigger {
+    background-color: #343a40;
+    border-color: #6c757d;
+}
+
+.profile-avatar-img {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    max-width: 30px;
+    max-height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #6c757d;
+}
+
+.profile-avatar-fallback {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #198754;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.profile-trigger-name {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-caret {
+    font-size: 0.72rem;
+    color: #adb5bd;
+}
+
+.profile-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 6px;
+    min-width: 165px;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    padding: 6px 0;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+/* Invisible hover bridge so moving cursor from pill to dropdown never closes it */
+.profile-dropdown::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 8px;
+}
+
+.profile-dropdown:hover .profile-dropdown-menu,
+.profile-dropdown:focus-within .profile-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: block;
+    padding: 9px 16px;
+    color: #212529;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #f1f3f5;
+}
+
+.dropdown-item-logout {
+    color: #dc3545;
+    font-weight: 600;
+    border-top: 1px solid #e9ecef;
+    margin-top: 4px;
+    padding-top: 10px;
+}
+
+.dropdown-item-logout:hover {
+    background-color: #fff5f5;
+    color: #b02a37;
+}

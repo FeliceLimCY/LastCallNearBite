@@ -1,0 +1,242 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-header {
+    background-color: #212529;
+    color: #fff;
+    padding: 12px 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    max-width: 1450px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-item-link {
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-item-link:hover {
+    color: #fff;
+}
+
+/* Profile Avatar & Hover Dropdown */
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background-color: #2b3035;
+    border: 1px solid #495057;
+    border-radius: 999px;
+    padding: 4px 12px 4px 5px;
+    color: #f8f9fa;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.profile-trigger:hover,
+.profile-dropdown:focus-within .profile-trigger {
+    background-color: #343a40;
+    border-color: #6c757d;
+}
+
+.profile-avatar-img {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    max-width: 30px;
+    max-height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #6c757d;
+}
+
+.profile-avatar-fallback {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #198754;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.profile-trigger-name {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-caret {
+    font-size: 0.72rem;
+    color: #adb5bd;
+}
+
+.profile-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 6px;
+    min-width: 165px;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    padding: 6px 0;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+/* Invisible hover bridge so moving the cursor from pill to menu never closes it */
+.profile-dropdown::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 8px;
+}
+
+.profile-dropdown:hover .profile-dropdown-menu,
+.profile-dropdown:focus-within .profile-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: block;
+    padding: 9px 16px;
+    color: #212529;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #f1f3f5;
+}
+
+.dropdown-item-logout {
+    color: #dc3545;
+    font-weight: 600;
+    border-top: 1px solid #e9ecef;
+    margin-top: 4px;
+    padding-top: 10px;
+}
+
+.dropdown-item-logout:hover {
+    background-color: #fff5f5;
+    color: #b02a37;
+}
+
+/* Guest Alert Strip */
+.guest-auth-toast {
+    background-color: #fff3cd;
+    border-bottom: 1px solid #ffe69c;
+    color: #664d03;
+    padding: 12px 30px;
+}
+
+.guest-auth-toast[hidden] {
+    display: none;
+}
+
+.guest-auth-toast-inner {
+    max-width: 1450px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.guest-auth-toast-msg {
+    font-size: 0.92rem;
+}
+
+.guest-auth-toast-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.guest-toast-login-btn {
+    background-color: #212529;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.guest-toast-login-btn:hover {
+    background-color: #343a40;
+}
+
+.guest-toast-close-btn {
+    background: none;
+    border: none;
+    color: #664d03;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+}
+
+.guest-toast-close-btn:hover {
+    color: #212529;
+}
