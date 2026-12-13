@@ -45,27 +45,36 @@ if (is_post()) {
 
     $itemPhotoFilename = $item['itemPhoto'];
     $uploadDir = __DIR__ . '/uploads/';
+    $maxFileSize = 2 * 1024 * 1024; // 2 MB in bytes
 
-    if (isset($_FILES['itemPhoto']) && $_FILES['itemPhoto']['error'] === UPLOAD_ERR_OK) {
-        $fileTmpPath   = $_FILES['itemPhoto']['tmp_name'];
-        $fileName      = $_FILES['itemPhoto']['name'];
-        $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
-
-        $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
-        if (in_array($fileExtension, $allowedExtensions)) {
-            $newFileName = 'item_' . $vendorId . '_' . time() . '.' . $fileExtension;
-            $destPath    = $uploadDir . $newFileName;
-
-            if (move_uploaded_file($fileTmpPath, $destPath)) {
-                if (!empty($item['itemPhoto']) && $item['itemPhoto'] !== 'default_food.jpg' && file_exists($uploadDir . $item['itemPhoto'])) {
-                    unlink($uploadDir . $item['itemPhoto']);
-                }
-                $itemPhotoFilename = $newFileName;
-            } else {
-                $_err['itemPhoto'] = 'Failed to upload new image.';
-            }
+    if (isset($_FILES['itemPhoto']) && $_FILES['itemPhoto']['error'] !== UPLOAD_ERR_NO_FILE) {
+        if ($_FILES['itemPhoto']['error'] === UPLOAD_ERR_INI_SIZE || $_FILES['itemPhoto']['error'] === UPLOAD_ERR_FORM_SIZE) {
+            $_err['itemPhoto'] = 'Image size must not exceed 2MB.';
+        } elseif ($_FILES['itemPhoto']['error'] !== UPLOAD_ERR_OK) {
+            $_err['itemPhoto'] = 'Error uploading file.';
+        } elseif ($_FILES['itemPhoto']['size'] > $maxFileSize) {
+            $_err['itemPhoto'] = 'Image size must not exceed 2MB.';
         } else {
-            $_err['itemPhoto'] = 'Invalid file type. Allowed: JPG, PNG, WEBP.';
+            $fileTmpPath   = $_FILES['itemPhoto']['tmp_name'];
+            $fileName      = $_FILES['itemPhoto']['name'];
+            $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+
+            $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+            if (!in_array($fileExtension, $allowedExtensions)) {
+                $_err['itemPhoto'] = 'Invalid file type. Allowed: JPG, PNG, WEBP.';
+            } elseif (empty($_err)) {
+                $newFileName = 'item_' . $vendorId . '_' . time() . '.' . $fileExtension;
+                $destPath    = $uploadDir . $newFileName;
+
+                if (move_uploaded_file($fileTmpPath, $destPath)) {
+                    if (!empty($item['itemPhoto']) && $item['itemPhoto'] !== 'default_food.jpg' && file_exists($uploadDir . $item['itemPhoto'])) {
+                        unlink($uploadDir . $item['itemPhoto']);
+                    }
+                    $itemPhotoFilename = $newFileName;
+                } else {
+                    $_err['itemPhoto'] = 'Failed to upload new image.';
+                }
+            }
         }
     }
 
